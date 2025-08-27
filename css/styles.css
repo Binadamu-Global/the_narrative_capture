@@ -1,0 +1,49 @@
+/* Applying the custom font palette */
+body {
+    font-family: 'Roboto', sans-serif; /* Body: Roboto Regular */
+    background-color: #FEF6F2;
+    color: #51565A;
+}
+h1, h2.title-font {
+    font-family: 'Playfair Display', serif; /* Title */
+    font-weight: 600;
+}
+p.subtitle-font, label {
+    font-family: 'Poppins', sans-serif; /* Subtitle */
+    font-weight: 600;
+}
+.recording-indicator {
+    width: 12px;
+    height: 12px;
+    background-color: red;
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+/* Ensures timer numbers don't shift layout as they change */
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible {
+    outline: 3px solid #0066DD;
+    outline-offset: 2px;
+}
+
+.toast {
+    background: #1F2937;
+    color: #fff;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    animation: fadeIn 0.25s ease;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px);} to { opacity:1; transform: translateY(0);} }
