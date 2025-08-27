@@ -1,0 +1,16 @@
+# Node / editor / OS
+node_modules/
+.vscode/
+*.log
+*.env
+
+# Mac/Windows
+.DS_Store
+Thumbs.db
+playwright-report/
+test-results/
+lighthouse/
+
+# (Future) uncomment if you create a dist build folder
+# dist/
+

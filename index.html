@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lightweight in-browser audio recorder to capture narrative answers quickly and securely for Binadamu Global.">
+    <meta name="theme-color" content="#F95000">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Binadamu Global">
+    <meta property="og:title" content="The Narrative Capture | Binadamu Global">
+    <meta property="og:description" content="Record, pause, resume, and download narrative audio answers directly from your browser.">
+    <meta property="og:image" content="https://res.cloudinary.com/dj1rdwnj9/image/upload/v1755709717/Nuevo_Logo_Binadamu_Global-2-1_3_smtit0.png">
+    <meta property="og:url" content="https://www.binadamuglobal.com/narrative-capture">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="es_ES">
+    <link rel="alternate" hreflang="en" href="https://www.binadamuglobal.com/narrative-capture?lang=en" />
+    <link rel="alternate" hreflang="es" href="https://www.binadamuglobal.com/narrative-capture?lang=es" />
+    <link rel="canonical" href="https://www.binadamuglobal.com/narrative-capture" />
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Narrative Capture | Binadamu Global">
+    <meta name="twitter:description" content="Record, pause, resume, and download narrative audio answers directly from your browser.">
+    <meta name="twitter:image" content="https://res.cloudinary.com/dj1rdwnj9/image/upload/v1755709717/Nuevo_Logo_Binadamu_Global-2-1_3_smtit0.png">
+    <!-- Hardened CSP (no remote Tailwind CDN, fonts self-hosted, no inline scripts) -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; media-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; worker-src 'self'; manifest-src 'self';"> 
+    <title>The Narrative Capture | Binadamu Global</title>
+    <!-- Favicons (optimizado desde img/logo_favicon.webp) -->
+    <link rel="icon" type="image/webp" sizes="32x32" href="img/favicon-32.webp">
+    <link rel="icon" type="image/webp" sizes="64x64" href="img/favicon-64.webp">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="img/favicon-192.webp">
+    <!-- Local compiled Tailwind CSS (build:css) -->
+    <link rel="stylesheet" href="css/tailwind.css">
+    <!-- App Manifest -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <!-- Preload responsive logo for faster LCP -->
+    <link rel="preload" as="image" href="img/logo-wide-300.webp" imagesrcset="img/logo-wide-300.webp 300w, img/logo-wide.webp 600w" imagesizes="(max-width: 480px) 300px, 600px">
+    <!-- Self-hosted font preloads (built via build:fonts) -->
+    <link rel="preload" href="fonts/roboto-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/playfairdisplay-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/fonts.css">
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+    <div class="bg-white rounded-xl shadow-lg p-6 sm:p-8 max-w-md w-full text-center space-y-6">
+        
+        <!-- Header -->
+        <div>
+            <div class="flex justify-between items-center mb-4">
+                <!-- Back button (text/aria controlled by translations; default language is English) -->
+                <button id="backButton" data-key="back" data-key-aria="back_aria" class="inline-flex items-center px-3 py-1.5 border border-gray-200 rounded-md text-sm text-gray-700 hover:bg-gray-100">
+                    ← Back
+                </button>
+                <div id="langSwitcher" class="text-right mb-4 text-sm">
+                    <button data-lang="en" data-key-aria="lang_en_aria" class="lang-btn font-semibold text-[#F95000] underline">EN</button>
+                    <span class="text-gray-400">|</span>
+                    <button data-lang="es" data-key-aria="lang_es_aria" class="lang-btn font-semibold text-gray-500 hover:underline">ES</button>
+                </div>
+            </div>
+            <img id="logoImg" src="img/logo-wide.webp" srcset="img/logo-wide-300.webp 300w, img/logo-wide.webp 600w" sizes="(max-width: 480px) 300px, 600px" width="200" height="auto" alt="Binadamu Global Logo" class="mx-auto mb-4 max-w-full" decoding="async" fetchpriority="high" style="height:auto;">
+            <h1 id="companyName" class="hidden text-3xl font-bold text-[#51565A]">Binadamu Global</h1>
+            <h2 data-key="app_title" class="title-font text-2xl sm:text-3xl font-bold text-[#51565A]">The Narrative Capture</h2>
+            <div class="text-left text-sm text-[#51565A] mt-4 bg-gray-50 p-3 rounded-lg border">
+                <ol class="list-decimal list-inside space-y-1">
+                    <li data-key="instruction_1">Record your answer. You can pause to gather your thoughts.</li>
+                    <li data-key="instruction_2">Name your file after recording.</li>
+                    <li data-key="instruction_3">Download the audio file to your device.</li>
+                    <li data-key="instruction_4">Upload the file to the form.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Main Controls -->
+        <div class="space-y-4">
+            <div class="w-full h-24 bg-gray-100 rounded-lg hidden" id="visualizerContainer">
+                <canvas id="audioVisualizer" class="w-full h-full" aria-hidden="true"></canvas>
+            </div>
+            <div id="sizeProgress" class="w-full h-2 bg-gray-200 rounded-full overflow-hidden hidden" aria-hidden="true">
+                <div id="sizeProgressBar" class="h-full bg-[#0066DD] w-0 transition-all duration-200"></div>
+            </div>
+            <div id="sizeProgressText" class="text-xs text-gray-500 text-center hidden"></div>
+
+            <button id="recordButton" data-key-aria="record_aria" class="w-full bg-[#F95000] text-white font-bold py-3 px-4 rounded-lg hover:bg-[#E04800] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#F95000]/50 transition-all duration-300 ease-in-out flex items-center justify-center space-x-2 text-lg disabled:opacity-50 disabled:cursor-not-allowed">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mic"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                <span data-key="record">Record</span>
+            </button>
+            <button id="pauseResumeButton" data-key-aria="pause_aria" class="w-full bg-[#0066DD] text-white font-bold py-3 px-4 rounded-lg hover:bg-[#0055B8] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0066DD]/50 transition-all duration-300 ease-in-out flex items-center justify-center space-x-2 text-lg hidden" aria-pressed="false">
+                <svg id="pauseIcon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pause"><rect width="4" height="16" x="6" y="4"/><rect width="4" height="16" x="14" y="4"/></svg>
+                <svg id="resumeIcon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play hidden"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                <span id="pauseResumeText" data-key="pause">Pause</span>
+            </button>
+            <div id="status" role="status" aria-live="polite" aria-atomic="true" class="text-gray-600 h-6 flex items-center justify-center space-x-2">
+                <!-- Recording status will appear here -->
+            </div>
+        </div>
+
+        <!-- Playback and Download (hidden by default) -->
+        <div id="playbackContainer" class="hidden space-y-4 pt-4 border-t">
+            <h2 data-key="playback_title" class="title-font font-semibold text-lg text-[#51565A]">Your recording is ready</h2>
+            <audio id="audioPlayback" controls class="w-full"></audio>
+            
+            <div class="flex items-center justify-center space-x-2 pt-2">
+                <span data-key="playback_speed" class="text-sm font-semibold text-gray-600">Speed:</span>
+                <button data-speed="1" data-key-aria="speed_1_aria" class="speed-btn px-3 py-1 text-sm rounded-md bg-[#0066DD] text-white font-semibold">1x</button>
+                <button data-speed="1.25" data-key-aria="speed_125_aria" class="speed-btn px-3 py-1 text-sm rounded-md bg-gray-200 text-gray-700 font-semibold">1.25x</button>
+                <button data-speed="1.5" data-key-aria="speed_15_aria" class="speed-btn px-3 py-1 text-sm rounded-md bg-gray-200 text-gray-700 font-semibold">1.5x</button>
+                <button data-speed="2" data-key-aria="speed_2_aria" class="speed-btn px-3 py-1 text-sm rounded-md bg-gray-200 text-gray-700 font-semibold">2x</button>
+            </div>
+
+            <div class="space-y-2">
+                 <label data-key="file_name_label" for="fileName" class="block text-sm font-medium text-[#51565A] text-left">File name</label>
+                <input type="text" id="fileName" data-key-placeholder="file_name_placeholder" data-key-aria="file_name_aria" placeholder="E.g., Answer to question 1" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0066DD]">
+            </div>
+
+            <button id="downloadButton" data-key-aria="download_aria" class="w-full bg-[#F95000] text-white font-bold py-3 px-4 rounded-lg hover:bg-[#E04800] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#F95000]/50 transition-all duration-300 ease-in-out flex items-center justify-center space-x-2 text-lg">
+                <svg id="downloadIcon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                <svg id="checkIcon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check hidden"><path d="M20 6 9 17l-5-5"/></svg>
+                <span data-key="download">Download Audio</span>
+            </button>
+        </div>
+
+        <footer class="pt-4 border-t border-gray-200">
+            <a data-key="footer_link" data-key-aria="footer_link_aria" href="https://www.binadamuglobal.com/" target="_blank" rel="noopener noreferrer" class="text-sm text-[#0066DD] hover:underline">
+                Visit Binadamu Global
+            </a>
+        </footer>
+    
+    </div>
+    
+    <div id="confirmationModal" class="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center p-4 hidden z-50" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDescription">
+        <div class="bg-white rounded-lg shadow-xl p-6 max-w-sm w-full text-center" tabindex="-1">
+            <h3 id="modalTitle" data-key="modal_title" class="title-font text-xl font-bold text-[#51565A]">Are you sure?</h3>
+            <p id="modalDescription" data-key="modal_subtitle" class="mt-2 text-gray-600">Starting a new recording will delete your current one.</p>
+            <div class="mt-6 flex justify-center space-x-4">
+                <button id="cancelButton" data-key="modal_cancel" data-key-aria="modal_cancel_aria" class="px-6 py-2 rounded-lg bg-gray-200 text-gray-800 hover:bg-gray-300 font-semibold">Cancel</button>
+                <button id="confirmButton" data-key="modal_confirm" data-key-aria="modal_confirm_aria" class="px-6 py-2 rounded-lg bg-[#F95000] text-white hover:bg-[#E04800] font-semibold">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+    <div id="toastRegion" class="fixed bottom-4 left-1/2 -translate-x-1/2 space-y-2 z-50 pointer-events-none" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

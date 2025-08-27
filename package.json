@@ -1,0 +1,40 @@
+{
+  "name": "the-narrative-capture",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Single-page recorder for Binadamu Global",
+  "type": "module",
+  "scripts": {
+    "serve": "http-server -p 5500",
+    "start": "npm run serve",
+    "lint": "eslint . --ext .js",
+    "lint:fix": "eslint . --ext .js --fix",
+    "format": "prettier . --write",
+    "build:css": "tailwindcss -i ./src/input.css -o ./css/tailwind.css --minify",
+    "build:fonts": "node scripts/build-fonts.mjs",
+    "dev:css": "tailwindcss -i ./src/input.css -o ./css/tailwind.css --watch",
+    "audit:lighthouse": "node -e \"require('fs').mkdirSync('lighthouse',{recursive:true})\" && start-server-and-test \"http-server -p 5510\" http://127.0.0.1:5510 \"lighthouse http://127.0.0.1:5510 --chrome-flags=--headless=new --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=./lighthouse/report.json\"",
+    "audit:lighthouse:full": "node -e \"require('fs').mkdirSync('lighthouse',{recursive:true})\" && start-server-and-test \"http-server -p 5511\" http://127.0.0.1:5511 \"lighthouse http://127.0.0.1:5511 --chrome-flags=--headless=new --only-categories=performance,accessibility,best-practices,seo,pwa --output=json --output-path=./lighthouse/report-full.json\"",
+    "audit:lighthouse:pwa-legacy": "node -e \"require('fs').mkdirSync('lighthouse',{recursive:true})\" && start-server-and-test \"http-server -p 5512\" http://127.0.0.1:5512 \"npx -p lighthouse@9.6.8 lighthouse http://127.0.0.1:5512 --chrome-flags=--headless=new --only-categories=pwa --output=json --output-path=./lighthouse/report-pwa-legacy.json\"",
+    "optimize:favicon": "node scripts/optimize-favicon.mjs",
+    "build:prod": "npm run lint && npm run build:css && npm run optimize:favicon",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@fontsource/playfair-display": "^5.0.18",
+    "@fontsource/poppins": "^5.0.18",
+    "@fontsource/roboto": "^5.0.18",
+    "@playwright/test": "^1.47.0",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.29.1",
+    "http-server": "^14.1.1",
+    "lighthouse": "^12.2.0",
+    "postcss": "^8.4.41",
+    "prettier": "^3.3.3",
+    "sharp": "^0.33.5",
+    "start-server-and-test": "^2.0.8",
+    "tailwindcss": "^3.4.10"
+  }
+}
